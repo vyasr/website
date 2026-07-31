@@ -1,0 +1,52 @@
+<nav class="bottom-nav" aria-label="Quick navigation">
+  <ul class="bottom-nav-list">
+    <li class="bottom-nav-item">
+      <a class="bottom-nav-link{{ if .IsHome }} is-active{{ end }}" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+        <span>About Me</span>
+      </a>
+    </li>
+    <li class="bottom-nav-item">
+      <a class="bottom-nav-link{{ if eq .Section "blog" }} is-active{{ end }}" href="/blog/"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="12" y2="16"></line>
+        </svg>
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="bottom-nav-item">
+      <a class="bottom-nav-link{{ if eq .Section "research" }} is-active{{ end }}" href="/research/"{{ if eq .Section "research" }} aria-current="page"{{ end }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <path d="M9 3h6M8.5 3v6L4 19h16L15.5 9V3"></path>
+        </svg>
+        <span>Research</span>
+      </a>
+    </li>
+    <li class="bottom-nav-item">
+      <a class="bottom-nav-link{{ if eq .Section "software-development" }} is-active{{ end }}" href="/software-development/"{{ if eq .Section "software-development" }} aria-current="page"{{ end }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>Software</span>
+      </a>
+    </li>
+    <li class="bottom-nav-item">
+      <a class="bottom-nav-link{{ if eq .RelPermalink "/cv/" }} is-active{{ end }}" href="/cv/"{{ if eq .RelPermalink "/cv/" }} aria-current="page"{{ end }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="7" x2="16" y2="7"></line>
+          <line x1="8" y1="11" x2="16" y2="11"></line>
+          <line x1="8" y1="15" x2="12" y2="15"></line>
+        </svg>
+        <span>CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
