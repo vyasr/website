@@ -309,7 +309,34 @@ img {
   margin: 0;
 }
 
+.bottom-nav {
+  display: none;
+}
+.footer-social {
+  display: none;
+}
+
 @media (max-width: 767px) {
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0 8px;
+  }
+
+  .footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .footer-social-link img {
+    width: 24px;
+    height: 24px;
+  }
+
   .about-layout {
     grid-template-columns: 1fr;
   }
@@ -350,6 +377,76 @@ img {
 
   .video-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
+   Bottom navigation bar (mobile)
+   ============================================= */
+
+@media (max-width: 767px) {
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+    justify-content: space-around;
+    align-items: stretch;
+    z-index: 100;
+    padding: 6px 0 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav-list {
+    list-style: none;
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    justify-content: space-around;
+  }
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bottom-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--muted-color);
+    font-size: 11px;
+    text-decoration: none;
+    min-height: 44px;
+    padding: 4px 8px;
+    width: 100%;
+  }
+  .bottom-nav-link svg {
+    width: 22px;
+    height: 22px;
+  }
+  .bottom-nav-link:hover,
+  .bottom-nav-link.is-active,
+  .bottom-nav-link[aria-current="page"] {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+  .site-main {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .bottom-nav {
+    display: none;
+  }
+  .site-main {
+    padding-bottom: 32px;
   }
 }
 

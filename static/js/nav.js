@@ -20,4 +20,21 @@
       button.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
   });
+
+  const mobileQuery = window.matchMedia("(max-width: 767px)");
+  mobileQuery.addEventListener("change", (e) => {
+    if (!e.matches && header) {
+      header.classList.remove("nav-open");
+      if (navToggle) {
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+      document.querySelectorAll(".submenu-open").forEach((item) => {
+        item.classList.remove("submenu-open");
+        const toggle = item.querySelector(".submenu-toggle");
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  });
 })();
