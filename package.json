@@ -1,0 +1,12 @@
+{
+  "name": "vyasrcom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website",
+  "scripts": {
+    "test": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}

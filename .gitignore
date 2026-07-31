@@ -7,3 +7,5 @@ __pycache__/
 *.egg-info/
 keys
 external/awesome-cv/
+node_modules/
+test-results/
