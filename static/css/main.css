@@ -4,6 +4,7 @@
   --link-color: #1a0dab;
   --border-color: #e3e3e3;
   --content-width: 1020px;
+  --bg-color: #ffffff;
 }
 
 * {
@@ -14,7 +15,7 @@ body {
   margin: 0;
   font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
   color: var(--text-color);
-  background: #ffffff;
+  background: var(--bg-color);
   line-height: 1.7;
 }
 
@@ -40,7 +41,7 @@ img {
 
 .site-header {
   border-bottom: 1px solid var(--border-color);
-  background: #ffffff;
+  background: var(--bg-color);
 }
 
 .header-inner {
@@ -140,7 +141,7 @@ img {
   position: absolute;
   top: 28px;
   left: 0;
-  background: #ffffff;
+  background: var(--bg-color);
   border: 1px solid var(--border-color);
   padding: 8px 0;
   margin: 0;
@@ -360,7 +361,7 @@ img {
     text-decoration: none;
     padding: 12px 24px;
     background: var(--link-color);
-    color: #ffffff;
+    color: var(--bg-color);
     border-radius: 4px;
     font-size: 16px;
     margin: 16px 0;
@@ -391,7 +392,7 @@ img {
     bottom: 0;
     left: 0;
     right: 0;
-    background: #ffffff;
+    background: var(--bg-color);
     border-top: 1px solid var(--border-color);
     justify-content: space-around;
     align-items: stretch;
