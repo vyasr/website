@@ -5,6 +5,8 @@
   --border-color: #e3e3e3;
   --content-width: 1020px;
   --bg-color: #ffffff;
+  --tag-bg-color: #f0f0f0;
+  --tag-hover-bg-color: #e0e0e0;
 }
 
 * {
@@ -583,7 +585,7 @@ img {
 
 .tag-pill {
   display: inline-block;
-  background: #f0f0f0;
+  background: var(--tag-bg-color);
   color: var(--muted-color);
   border-radius: 3px;
   padding: 2px 8px;
@@ -592,7 +594,7 @@ img {
 }
 
 .tag-pill:hover {
-  background: #e0e0e0;
+  background: var(--tag-hover-bg-color);
   text-decoration: none;
 }
 
