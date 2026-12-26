@@ -1,26 +1,8 @@
-# GitHub Actions: Build Hugo and deploy to Bluehost and Cloudflare Workers.
+# GitHub Actions: Build Hugo and deploy to Cloudflare Workers.
 #
 # Required GitHub Repository Secrets:
 #   CLOUDFLARE_API_TOKEN  - Account API token with Editor access to vyasr-website.
 #   CLOUDFLARE_ACCOUNT_ID - Account that owns the vyasr-website Worker.
-#
-#   SSH_PRIVATE_KEY   - Private key for SSH access to the deploy server.
-#                       Generate a dedicated deploy key pair:
-#                         ssh-keygen -t ed25519 -C "github-actions-deploy" -f deploy_key
-#                       Add the PUBLIC key (deploy_key.pub) to the server's
-#                       ~/.ssh/authorized_keys file.
-#                       Paste the PRIVATE key (deploy_key) content into this secret.
-#
-#   DEPLOY_HOST       - SSH host address (e.g. 129.121.65.158)
-#
-#   DEPLOY_USER       - SSH username (e.g. wkngyomy)
-#
-#   DEPLOY_PATH       - Absolute path to the website document root on the server.
-#                       MUST include a trailing slash.
-#                       Example: /home/wkngyomy/public_html/website_8a95d627/
-#                       WARNING: rsync will sync INTO this directory. Ensure this
-#                       is the correct path — files outside it are never touched.
-#
 
 name: Build and Deploy
 
@@ -60,27 +42,6 @@ jobs:
 
       - name: Build
         run: hugo --minify
-
-      - name: Setup SSH key
-        env:
-          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H ${{ secrets.DEPLOY_HOST }} >> ~/.ssh/known_hosts
-
-      - name: Deploy via rsync
-        run: |
-          rsync -avz --delete \
-            --exclude='.htaccess' \
-            --exclude='.well-known' \
-            --exclude='.assetsignore' \
-            --exclude='_redirects' \
-            --exclude='files/cv.pdf' \
-            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-            public/ \
-            ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
 
       - name: Deploy to Cloudflare Workers
         if: github.ref == 'refs/heads/main'
