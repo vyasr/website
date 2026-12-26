@@ -1,6 +1,8 @@
-# GitHub Actions: Build Hugo site and deploy to Bluehost via rsync
+# GitHub Actions: Build Hugo and deploy to Bluehost and Cloudflare Workers.
 #
 # Required GitHub Repository Secrets:
+#   CLOUDFLARE_API_TOKEN  - Account API token with Editor access to vyasr-website.
+#   CLOUDFLARE_ACCOUNT_ID - Account that owns the vyasr-website Worker.
 #
 #   SSH_PRIVATE_KEY   - Private key for SSH access to the deploy server.
 #                       Generate a dedicated deploy key pair:
@@ -73,10 +75,21 @@ jobs:
           rsync -avz --delete \
             --exclude='.htaccess' \
             --exclude='.well-known' \
+            --exclude='.assetsignore' \
+            --exclude='_redirects' \
             --exclude='files/cv.pdf' \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
             public/ \
             ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
+
+      - name: Deploy to Cloudflare Workers
+        if: github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0  # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.172.1"
+          command: deploy
 
   linkedin-post:
     runs-on: ubuntu-latest
